@@ -157,6 +157,17 @@
         mobileToggle.focus();
       }
     });
+
+    // Close drawer when tapping/clicking anywhere outside the menu
+    document.addEventListener("click", function (e) {
+      if (
+        mainNav.classList.contains("open") &&
+        !mainNav.contains(e.target) &&
+        !mobileToggle.contains(e.target)
+      ) {
+        closeMobileNav();
+      }
+    });
   }
 
   /* --------------------------------------------------------------------------
